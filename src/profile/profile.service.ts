@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'crypto';
+import { CreateProfileDto } from './dto/createProfile.dto';
 
 @Injectable()
 export class ProfileService {
@@ -32,5 +33,48 @@ export class ProfileService {
 
   findAll() {
     return this.profiles;
+  }
+
+  findById(id: string) {
+    return this.profiles.find((profile) => profile.id === id);
+  }
+
+  create(profile: CreateProfileDto) {
+    const newProfile = {
+      id: randomUUID(),
+      ...profile,
+    };
+    this.profiles.push(newProfile);
+    return newProfile;
+  }
+
+  update(id: string, profile: CreateProfileDto) {
+    const index = this.profiles.findIndex((p) => p.id === id);
+
+    if (index === -1) {
+      return null;
+    }
+
+    const updatedProfile = {
+      ...this.profiles[index],
+      ...profile,
+    };
+    this.profiles[index] = updatedProfile;
+    return updatedProfile;
+  }
+
+  remove(id: string) {
+    const index = this.profiles.findIndex((p) => p.id === id);
+
+    if (index === -1) {
+      return null;
+    }
+
+    this.profiles.splice(index, 1);
+    return {
+      id,
+      status: 'success',
+      message: 'Profile deleted successfully',
+    };
   }
 }

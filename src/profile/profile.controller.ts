@@ -33,21 +33,13 @@ export class ProfileController {
 
   @Get(':id')
   getProfileById(@Param('id') id: string) {
-    const profile = this.profileService
-      .findAll()
-      .find((profile) => profile.id === id);
-    return {
-      profile,
-    };
+    return this.profileService.findById(id);
   }
 
   @Post()
   @HttpCode(201)
   createProfile(@Body() createProfileDto: CreateProfileDto) {
-    return {
-      status: 'success',
-      data: createProfileDto,
-    };
+    return this.profileService.create(createProfileDto);
   }
 
   @Put(':id')
@@ -55,21 +47,13 @@ export class ProfileController {
     @Param('id') id: string,
     @Body() updateProfileDto: CreateProfileDto,
   ) {
-    return {
-      id,
-      status: 'success',
-      data: updateProfileDto,
-    };
+    return this.profileService.update(id, updateProfileDto);
   }
 
   // Delete profile
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // 204 No Content
   deleteProfile(@Param('id') id: string) {
-    return {
-      id,
-      status: 'success',
-      message: 'Profile deleted successfully',
-    };
+    return this.profileService.remove(id);
   }
 }
